@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 赋能钱坤业务系统 · 项目计划</title>
+<meta name="description" content="钱坤股海通等 5 大业务系统 AI 赋能项目计划：能力主线、系统痛点与实施路径。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 赋能钱坤业务系统 · 项目计划">
+<meta property="og:description" content="钱坤股海通等 5 大业务系统 AI 赋能项目计划：能力主线、系统痛点与实施路径。">
+<meta name="theme-color" content="#091730">
+<style>
+:root{
+  --navy-900:#091730; --navy-800:#0F2243; --navy-700:#173058; --navy-600:#1E3D6E;
+  --blue-600:#2563EB; --blue-500:#3B82F6; --blue-50:#EFF5FF;
+  --gold-500:#D6A13C; --gold-400:#E7BE62; --gold-50:#FBF4E4;
+  --red-600:#D13C3C; --red-50:#FDF0EF;
+  --green-600:#12805C; --green-50:#EAF6F0;
+  --purple-600:#7C3AED; --cyan-600:#0E8FA8;
+  --ink-900:#101C30; --ink-700:#33415C; --ink-500:#6B7A93; --ink-400:#93A0B5;
+  --line:#E4EAF2; --bg:#F4F7FC; --card:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(16,28,48,.04),0 2px 8px rgba(16,28,48,.04);
+  --shadow-md:0 4px 16px rgba(16,28,48,.07),0 1px 3px rgba(16,28,48,.05);
+  --shadow-lg:0 18px 40px rgba(9,23,48,.16);
+  --r-sm:8px; --r-md:14px; --r-lg:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink-900);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ============ NAV ============ */
+.nav{position:sticky;top:0;z-index:100;background:rgba(9,23,48,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:38px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center}
+.brand-mark svg{height:33px;width:auto;display:block}
+.brand-txt{color:#fff;font-weight:700;font-size:15px;letter-spacing:.3px;line-height:1.15}
+.brand-txt small{display:block;color:var(--gold-400);font-size:10px;font-weight:600;letter-spacing:1.6px}
+.nav-links{display:flex;gap:4px;flex:1}
+.nav-links a{color:#B9C6DC;text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 14px;border-radius:8px;transition:.2s;white-space:nowrap}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-links a.active{color:var(--gold-400);background:rgba(214,161,60,.12)}
+.nav-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-badge{color:#9FB2CE;font-size:11.5px;border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:20px;letter-spacing:.3px}
+
+/* ============ HERO ============ */
+.hero{position:relative;background:linear-gradient(118deg,#08152C 0%,#0F2749 48%,#123258 100%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.hero::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-500),transparent)}
+.hero{padding-bottom:66px}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.32fr .88fr;gap:44px;padding:70px 0 0;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold-400);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.hero-tag::before{content:"";width:22px;height:2px;background:var(--gold-500)}
+.hero h1{font-size:46px;font-weight:800;letter-spacing:-.5px;line-height:1.18;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(100deg,var(--gold-400),var(--gold-500));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{color:#B9C9E0;font-size:15.5px;max-width:620px;line-height:1.95;margin-bottom:30px}
+.hero-desc b{color:#E6EEF9;font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);background:rgba(255,255,255,.035);overflow:hidden;max-width:640px}
+.hstat{padding:18px 16px;border-right:1px solid rgba(255,255,255,.1)}
+.hstat:last-child{border-right:none}
+.hstat .v{font-size:29px;font-weight:800;color:#fff;line-height:1}
+.hstat .v em{font-style:normal;color:var(--gold-400);font-size:15px;margin-left:2px}
+.hstat .l{font-size:11.5px;color:#9FB2CE;margin-top:9px;letter-spacing:.5px}
+.hero-art{position:relative;display:block}
+.art-panel{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid transparent;background:linear-gradient(158deg,rgba(255,255,255,.062),rgba(255,255,255,.012) 48%,rgba(255,255,255,.03)) padding-box,linear-gradient(146deg,rgba(231,190,98,.46),rgba(124,170,238,.20) 34%,rgba(255,255,255,.05) 72%) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 70px rgba(74,134,240,.07),0 30px 66px -38px rgba(0,0,0,.75)}
+.art-hd{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.07);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;letter-spacing:1.7px;color:rgba(255,255,255,.40)}
+.art-hd .dots{display:inline-flex;gap:4px;flex-shrink:0}
+.art-hd .dots i{width:4.5px;height:4.5px;border-radius:50%;background:rgba(255,255,255,.16)}
+.art-hd .dots i:first-child{background:var(--gold-400);box-shadow:0 0 7px rgba(231,190,98,.85)}
+.art-hd .sp{flex:1}
+.art-hd .g{color:rgba(231,190,98,.82)}
+.art-body{position:relative;height:288px;padding:2px 10px 0 20px}
+.art-body svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 26px rgba(0,0,0,.26))}
+.hero-art::before{content:"";position:absolute;left:52%;top:54%;width:560px;height:360px;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle at 60% 40%,rgba(74,134,240,.22),rgba(74,134,240,0) 62%),radial-gradient(circle at 82% 16%,rgba(231,190,98,.16),rgba(231,190,98,0) 56%);filter:blur(10px)}
+.hero-art svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 26px rgba(0,0,0,.28))}
+.spark{animation:none}
+.hero-sub{color:#8CA3C3;font-size:13.5px;line-height:1.95;max-width:560px;margin:-12px 0 30px;padding-left:14px;border-left:2px solid rgba(231,190,98,.5)}
+.hero-sub b{color:#C9D8EC;font-weight:600}
+
+/* ============ SECTION ============ */
+section{padding:66px 0}
+.sec-head{margin-bottom:32px}
+.sec-kicker{display:flex;align-items:center;gap:12px;color:var(--blue-600);font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:12px}
+.sec-kicker .dot{width:8px;height:8px;border-radius:2px;background:var(--gold-500);transform:rotate(45deg)}
+.sec-title{font-size:30px;font-weight:800;letter-spacing:-.3px;color:var(--ink-900)}
+.sec-sub{color:var(--ink-500);font-size:14.5px;margin-top:8px;max-width:760px}
+
+
+/* main lines */
+.lines-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.line-card{--c:var(--blue-600);--cs:var(--blue-50);position:relative;display:flex;flex-direction:column;background:radial-gradient(118% 76% at 100% 0%,var(--cs) 0%,rgba(255,255,255,0) 56%),linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;overflow:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,border-color .3s;box-shadow:0 1px 2px rgba(16,28,48,.03)}
+.line-card::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--c);-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.35) 46%,transparent 88%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.35) 46%,transparent 88%)}
+.line-card:hover{transform:translateY(-4px);border-color:#D5DFEC;box-shadow:0 14px 30px -12px rgba(9,23,48,.22)}
+.line-card:hover .line-ico{transform:translateY(-1px);background:radial-gradient(132% 132% at 20% 0%,rgba(var(--cr),.55),rgba(var(--cr),0) 64%),linear-gradient(152deg,#22436C 0%,#10243F 100%);box-shadow:0 10px 20px -10px rgba(9,23,48,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.line-card:hover::before{height:3px;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.5) 62%,transparent 96%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.5) 62%,transparent 96%)}
+.line-wm{position:absolute;right:16px;top:14px;font-size:54px;font-weight:800;line-height:1;letter-spacing:-2px;color:var(--c);opacity:.055;pointer-events:none;transition:opacity .3s}
+.line-card:hover .line-wm{opacity:.1}
+.line-ico{width:40px;height:40px;border-radius:10px;position:relative;z-index:1;display:grid;place-items:center;margin-bottom:16px;background:radial-gradient(132% 132% at 20% 0%,rgba(var(--cr),.40),rgba(var(--cr),0) 64%),linear-gradient(152deg,#1B3557 0%,#0C1E3A 100%);box-shadow:0 3px 10px -8px rgba(9,23,48,.4),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,background .25s,box-shadow .25s}
+.line-ico svg{width:23px;height:23px;color:#F2F6FC;stroke:#F2F6FC;stroke-width:1.5;display:block}
+.line-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.line-card h3{font-size:16.5px;font-weight:700;letter-spacing:.2px;margin-bottom:11px;color:var(--ink-900);line-height:1.35}
+.line-desc{font-size:12.8px;color:#5C6B85;line-height:1.9;flex:1}
+.line-sys{margin-top:16px;padding-top:13px;border-top:1px solid #EEF2F7;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 3px;font-size:11.8px;color:var(--ink-700)}
+.line-sys em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.6px;color:var(--ink-400);margin-right:5px}
+.line-sys span{color:var(--ink-700)}
+.line-sys i{font-style:normal;color:#C4CFDD;margin:0 1px}
+
+/* systems */
+.sys-panel{background:transparent;border:none;box-shadow:none;overflow:visible}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tab{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:10px 17px;color:#5C6B84;cursor:pointer;font-size:13.5px;font-weight:600;background:#EBEFF5;border:1px solid transparent;border-radius:24px;transition:.2s;white-space:nowrap}
+.tab:hover{background:#E0E7F0;color:var(--navy-700)}
+.tab.active{color:#fff;background:var(--navy-800);border-color:var(--navy-800);box-shadow:0 5px 14px rgba(15,34,67,.22)}
+.tab .tnum{font-size:12px;font-weight:700;color:#95A2B8}
+.tab.active .tnum{color:var(--gold-400)}
+.sys-content{padding:0}
+.sys-banner{background:linear-gradient(105deg,#102746,#17345B);border-radius:var(--r-lg);padding:26px 30px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;box-shadow:var(--shadow-md);margin-bottom:22px}
+.sys-banner h3{font-size:23px;color:#fff;font-weight:800;letter-spacing:.3px}
+.sys-banner h3 span{color:var(--gold-400);font-weight:500}
+.sys-goal{font-size:13px;color:#AFC1DB;margin-top:10px;line-height:1.8;max-width:720px}
+.sys-goal b{color:#E8EFF9;font-weight:600}
+.sys-count{flex-shrink:0;color:#7FB0F5;font-size:13px;font-weight:700;white-space:nowrap;padding-top:6px}
+.sys-count .num{font-size:22px;margin-right:3px}
+.grid-wrap{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.pain-list{display:grid;grid-template-columns:repeat(2,1fr)}
+.pain{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:background .2s}
+.pain:hover{background:#FBFCFF}
+.pain:nth-child(2n){border-right:none}
+.scene-badge{display:inline-block;font-size:11px;font-weight:700;color:#2F6FE8;background:#EDF3FF;border-radius:6px;padding:3px 9px;margin-bottom:11px}
+.scene-badge .num{color:#1B4FA8;margin-right:3px}
+.pain-tt{font-size:15px;font-weight:800;color:var(--ink-900);line-height:1.5;margin-bottom:9px}
+.pain-status{font-size:12.5px;color:var(--ink-500);line-height:1.8;margin-bottom:13px}
+.path-row{display:flex;gap:10px;background:#F7FAFF;border-left:3px solid #5B92E8;border-radius:0 8px 8px 0;padding:11px 13px}
+.path-row .lab{flex-shrink:0;font-size:12.5px;font-weight:800;color:#2F6FE8}
+.path-row p{font-size:12.5px;color:var(--ink-700);line-height:1.8}
+.path-row b{color:#2F6FE8}
+.sys-foot{margin-top:18px;display:grid;gap:11px}
+.note-box{border-radius:10px;padding:13px 16px;font-size:12.8px;line-height:1.8;display:flex;gap:11px}
+.note-box svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+.note-global{background:var(--blue-50);border:1px solid #D9E6FB;color:var(--navy-700)}
+.note-comp{background:var(--red-50);border:1px solid #F4D9D6;color:#8E2E2E}
+.note-intro{background:var(--bg);border:1px solid var(--line);color:var(--ink-700)}
+
+/* roadmap */
+.road{position:relative}
+.road-line{position:absolute;left:26px;top:17px;height:0;width:2px;background:linear-gradient(180deg,var(--blue-600) 0%,var(--blue-600) 30%,var(--purple-600) 64%,var(--gold-500) 100%);border-radius:1px}
+.phase{position:relative;padding-left:74px;margin-bottom:26px}
+.phase:last-child{margin-bottom:0}
+.phase-dot{position:absolute;left:14px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue-600);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--blue-600);box-shadow:0 0 0 5px #EEF3FA}
+.phase:nth-of-type(3) .phase-dot{border-color:var(--purple-600);color:var(--purple-600)}
+.phase:nth-of-type(4) .phase-dot{border-color:var(--gold-500);color:var(--gold-500)}
+.phase-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px;box-shadow:var(--shadow-sm)}
+.phase-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.phase-top h3{font-size:18px;color:var(--ink-900)}
+.phase-top h3 span{color:var(--ink-400);font-size:13px;font-weight:500;margin-left:8px}
+.phase-chip{font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;background:var(--bg);color:var(--ink-500)}
+.phase-desc{font-size:13.5px;color:var(--ink-700);line-height:1.8;margin-bottom:14px}
+.phase-items{display:flex;flex-wrap:wrap;gap:8px}
+.phase-item{font-size:12.5px;padding:7px 13px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink-700);display:flex;align-items:center;gap:7px}
+.phase-item::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--blue-600)}
+
+/* guard */
+.guard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.guard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:flex;gap:16px;box-shadow:var(--shadow-sm)}
+.g-ico{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;background:radial-gradient(132% 132% at 20% 0%,rgba(var(--cr),.40),rgba(var(--cr),0) 64%),linear-gradient(152deg,#1B3557 0%,#0C1E3A 100%);box-shadow:0 3px 10px -8px rgba(9,23,48,.4),inset 0 1px 0 rgba(255,255,255,.14)}
+.g-ico svg{width:21px;height:21px;stroke:#F2F6FC}
+.guard h4{font-size:15px;margin-bottom:7px}
+.guard p{font-size:13px;color:var(--ink-500);line-height:1.8;text-wrap:pretty}
+.guard p b{color:var(--ink-700)}
+
+/* footer */
+.footer{background:var(--navy-900);color:#89A0BF;padding:34px 0 30px;margin-top:20px}
+.footer-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer strong{color:#fff;font-size:14px}
+.footer .src{font-size:12px}
+.footer .v{font-size:11px;color:var(--gold-400);letter-spacing:1px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;padding:50px 0 0}.hero-art{display:none}
+  .hero h1{font-size:36px}.lines-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}.lines-grid,.guard-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}.hstat:nth-child(2){border-right:none}
+  .hstat:nth-child(1),.hstat:nth-child(2){border-bottom:1px solid rgba(255,255,255,.1)}
+  .sys-content{padding:0}.hero h1{font-size:30px}.sec-title{font-size:24px}
+  .pain-list{grid-template-columns:1fr}.pain{border-right:none}
+  .sys-banner{padding:22px 20px;flex-direction:column;gap:12px}.sys-count{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="6 0 48 46" aria-hidden="true">
+          <path d="M23 13 L13 23 L23 33" fill="none" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="butt" stroke-linejoin="miter"/>
+          <path d="M27 5 L47 23 L27 41" fill="none" stroke="#DA3132" stroke-width="6.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+          <path d="M30 16.4 L37.2 23 L30 29.6 L22.8 23 Z" fill="#D7A366"/>
+        </svg>
+      </div>
+      <div class="brand-txt">AI 赋能钱坤业务系统<small>QIANKUN · SECURITIES</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="#overview" class="active">项目概览</a>
+      <a href="#lines">能力主线</a>
+      <a href="#systems">系统规划</a>
+      <a href="#roadmap">实施路线</a>
+      <a href="#guard">保障机制</a>
+    </div>
+    <div class="nav-meta"><span class="nav-badge">规划版 · v1.0</span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="overview">
+  <div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">AI EMPOWERMENT PROJECT</div>
+      <h1><span>AI 赋能</span>钱坤业务系统<br>项目计划</h1>
+      <p class="hero-desc">把 AI 变成业务系统里的<b>可控生产力</b>，以<b>客户意向、话术资产、合规风控、数据底座</b>四条复用主线，分阶段落地<b>获客、直播、销售、群发与人事系统</b>的 AI 能力。</p>
+      <p class="hero-sub">人事系统作为<b>内部支撑能力后置建设</b>；各系统按统一口径接入四条主线，避免重复建设。</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="v num">5</div><div class="l">业务系统</div></div>
+        <div class="hstat"><div class="v num">29</div><div class="l">赋能点</div></div>
+        <div class="hstat"><div class="v num">4</div><div class="l">能力主线</div></div>
+        <div class="hstat"><div class="v">全链路<em>覆盖</em></div><div class="l">转化闭环</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-panel">
+      <div class="art-hd"><span class="dots"><i></i><i></i><i></i></span>AI ADOPTION INDEX<span class="sp"></span><span class="g">GROWTH · 2026</span></div>
+      <div class="art-body">
+      <svg viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="lnMain" x1="8" y1="268" x2="410" y2="43" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#3E6FB0" stop-opacity=".55"/>
+            <stop offset=".30" stop-color="#7FA8DC"/>
+            <stop offset=".66" stop-color="#D9BE88"/>
+            <stop offset="1" stop-color="#F6DA9C"/>
+          </linearGradient>
+          <linearGradient id="areaBlue" x1="0" y1="50" x2="0" y2="290" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5C97FA" stop-opacity=".42"/>
+            <stop offset=".42" stop-color="#2F63C4" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#0F3576" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beam" x1="300" y1="0" x2="440" y2="150" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8C67C" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#E8C67C" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="softGlow" x="-40%" y="-70%" width="180%" height="240%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+          <filter id="dotGlow" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="3.4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- 斜向光带 -->
+        <path d="M440 40 L300 0 H440Z" fill="url(#beam)"/>
+
+        <!-- 主网格 -->
+        <g stroke="rgba(255,255,255,.075)" stroke-width="1">
+          <path d="M0 40H414M0 88H414M0 136H414M0 184H414M0 232H414M0 280H414"/>
+          <path d="M68 0V300M128 0V300M188 0V300M248 0V300M308 0V300M368 0V300"/>
+        </g>
+        <!-- 次网格 -->
+        <g stroke="rgba(255,255,255,.033)" stroke-width="1">
+          <path d="M0 64H414M0 112H414M0 160H414M0 208H414M0 256H414"/>
+          <path d="M38 0V300M98 0V300M158 0V300M218 0V300M278 0V300M338 0V300M398 0V300"/>
+        </g>
+        <!-- 网格交点定位点 -->
+        <g fill="rgba(255,255,255,.16)">
+          <circle cx="248" cy="88" r="1"/><circle cx="308" cy="136" r="1"/>
+          <circle cx="188" cy="184" r="1"/><circle cx="368" cy="88" r="1"/><circle cx="128" cy="232" r="1"/>
+        </g>
+        <!-- 右侧刻度 -->
+        <g stroke="rgba(231,190,98,.22)" stroke-width="1">
+          <path d="M0 40h5M0 88h5M0 136h5M0 184h5M0 232h5M0 280h5"/>
+        </g>
+        <g fill="rgba(231,190,98,.38)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.6" letter-spacing=".4">
+          <text x="8" y="43">100</text><text x="8" y="91">80</text><text x="8" y="139">60</text>
+          <text x="8" y="187">40</text><text x="8" y="235">20</text>
+        </g>
+        <!-- 底部时间刻线 -->
+        <g stroke="rgba(255,255,255,.11)" stroke-width="1">
+          <path d="M68 288v6M158 288v6M248 288v6M338 288v6"/>
+        </g>
+
+        <!-- 面积 -->
+        <path d="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3 L410 288 L8 288Z" fill="url(#areaBlue)"/>
+
+        <!-- 数据柱带 -->
+        <g>
+          <rect x="11.0" y="279.0" width="4" height="9.0" rx="1" fill="#E8C67C" opacity="0.22"/>
+          <rect x="23.9" y="273.0" width="4" height="15.0" rx="1" fill="#E8C67C" opacity="0.23"/>
+          <rect x="36.8" y="276.6" width="4" height="11.4" rx="1" fill="#E8C67C" opacity="0.24"/>
+          <rect x="49.7" y="278.4" width="4" height="9.6" rx="1" fill="#E8C67C" opacity="0.25"/>
+          <rect x="62.6" y="272.1" width="4" height="15.9" rx="1" fill="#E8C67C" opacity="0.27"/>
+          <rect x="75.5" y="271.0" width="4" height="17.0" rx="1" fill="#E8C67C" opacity="0.28"/>
+          <rect x="88.4" y="277.8" width="4" height="10.2" rx="1" fill="#E8C67C" opacity="0.29"/>
+          <rect x="101.3" y="277.8" width="4" height="10.2" rx="1" fill="#E8C67C" opacity="0.30"/>
+          <rect x="114.2" y="271.4" width="4" height="16.6" rx="1" fill="#E8C67C" opacity="0.31"/>
+          <rect x="127.1" y="272.3" width="4" height="15.7" rx="1" fill="#E8C67C" opacity="0.32"/>
+          <rect x="140.0" y="276.3" width="4" height="11.7" rx="1" fill="#E8C67C" opacity="0.33"/>
+          <rect x="152.9" y="270.5" width="4" height="17.5" rx="1" fill="#E8C67C" opacity="0.34"/>
+          <rect x="165.8" y="263.2" width="4" height="24.8" rx="1" fill="#E8C67C" opacity="0.36"/>
+          <rect x="178.7" y="265.5" width="4" height="22.5" rx="1" fill="#E8C67C" opacity="0.37"/>
+          <rect x="191.6" y="267.4" width="4" height="20.6" rx="1" fill="#E8C67C" opacity="0.38"/>
+          <rect x="204.5" y="260.8" width="4" height="27.2" rx="1" fill="#E8C67C" opacity="0.39"/>
+          <rect x="217.4" y="258.3" width="4" height="29.7" rx="1" fill="#E8C67C" opacity="0.40"/>
+          <rect x="230.3" y="264.5" width="4" height="23.5" rx="1" fill="#E8C67C" opacity="0.41"/>
+          <rect x="243.2" y="265.3" width="4" height="22.7" rx="1" fill="#E8C67C" opacity="0.42"/>
+          <rect x="256.1" y="258.8" width="4" height="29.2" rx="1" fill="#E8C67C" opacity="0.44"/>
+          <rect x="269.0" y="258.9" width="4" height="29.1" rx="1" fill="#E8C67C" opacity="0.45"/>
+          <rect x="281.9" y="263.3" width="4" height="24.7" rx="1" fill="#E8C67C" opacity="0.46"/>
+          <rect x="294.8" y="258.3" width="4" height="29.7" rx="1" fill="#E8C67C" opacity="0.47"/>
+          <rect x="307.7" y="250.3" width="4" height="37.7" rx="1" fill="#E8C67C" opacity="0.48"/>
+          <rect x="320.6" y="251.6" width="4" height="36.4" rx="1" fill="#E8C67C" opacity="0.49"/>
+          <rect x="333.5" y="253.7" width="4" height="34.3" rx="1" fill="#E8C67C" opacity="0.50"/>
+          <rect x="346.4" y="247.1" width="4" height="40.9" rx="1" fill="#E8C67C" opacity="0.51"/>
+          <rect x="359.3" y="243.3" width="4" height="44.7" rx="1" fill="#E8C67C" opacity="0.53"/>
+          <rect x="372.2" y="248.9" width="4" height="39.1" rx="1" fill="#E8C67C" opacity="0.54"/>
+          <rect x="385.1" y="250.5" width="4" height="37.5" rx="1" fill="#E8C67C" opacity="0.55"/>
+          <rect x="398.0" y="244.0" width="4" height="44.0" rx="1" fill="#E8C67C" opacity="0.56"/>
+        </g>
+
+        <!-- 辉光 -->
+        <path d="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3" stroke="#7FAFEC" stroke-opacity=".10" stroke-width="7" stroke-linecap="round" filter="url(#softGlow)"/>
+        <!-- 主曲线 -->
+        <path d="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3" stroke="#08182E" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3" stroke="url(#lnMain)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- 高光 -->
+        <path d="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3" stroke="rgba(255,255,255,.18)" stroke-width=".8" stroke-linecap="round" transform="translate(0,-1)"/>
+
+        <!-- 流动光点 -->
+        <circle r="2.3" fill="#FFF6E0" filter="url(#dotGlow)">
+          <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M8.0 268.0 C11.9 267.4,23.8 267.3,31.6 264.2 C39.5 261.1,47.4 253.5,55.3 249.2 C63.2 244.9,71.1 240.7,78.9 238.4 C86.8 236.0,94.7 237.4,102.6 235.0 C110.5 232.7,118.4 229.7,126.2 224.2 C134.1 218.8,142.0 208.3,149.9 202.3 C157.8 196.3,165.6 193.0,173.5 188.4 C181.4 183.8,189.3 179.4,197.2 174.9 C205.1 170.3,212.9 164.1,220.8 161.0 C228.7 158.0,236.6 159.6,244.5 156.7 C252.4 153.7,260.2 149.7,268.1 143.4 C276.0 137.0,283.9 125.3,291.8 118.4 C299.6 111.4,307.5 106.6,315.4 101.9 C323.3 97.2,331.2 95.5,339.1 90.2 C346.9 84.8,354.8 76.2,362.7 69.8 C370.6 63.5,378.5 56.7,386.4 52.3 C394.2 47.9,406.1 44.8,410.0 43.3"/>
+        </circle>
+
+        <!-- 起点锚点 -->
+        <circle cx="8" cy="268" r="2.6" fill="#0B1E38" stroke="rgba(255,235,191,.55)" stroke-width="1.1"/>
+
+        <!-- 终点准星 -->
+        <g stroke="rgba(255,235,191,.16)" stroke-width="1" stroke-dasharray="2 5">
+          <path d="M410 43V288"/>
+          <path d="M296 43H410"/>
+        </g>
+
+        <!-- 终点脉冲 -->
+        <circle cx="410" cy="43" r="8.5" stroke="rgba(255,235,191,.22)" stroke-width="1"/>
+        <circle cx="410" cy="43" r="5" fill="#FFEBBF"/>
+        <circle cx="410" cy="43" r="5" stroke="#FFEBBF" stroke-width="1.3">
+          <animate attributeName="r" values="5;15" dur="2.8s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values=".6;0" dur="2.8s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<!-- LINES -->
+<section id="lines" style="background:#EEF3FA;border-top:1px solid #E3EBF5;border-bottom:1px solid #E3EBF5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span class="dot"></span>01 / CAPABILITY FOUNDATION</div>
+      <h2 class="sec-title">四条能力主线</h2>
+      <p class="sec-sub">跨系统复用的横向底座。每条主线建设一次、多系统共享，是避免烟囱式建设的关键。</p>
+    </div>
+    <div class="lines-grid" id="linesGrid"></div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span class="dot"></span>02 / SYSTEM ROADMAP</div>
+      <h2 class="sec-title">AI 赋能系统建设规划</h2>
+    </div>
+    <div class="sys-panel reveal">
+      <div class="tabs" id="tabs"></div>
+      <div class="sys-content" id="sysContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background:#EEF3FA;border-top:1px solid #E3EBF5;border-bottom:1px solid #E3EBF5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span class="dot"></span>03 / IMPLEMENTATION ROADMAP</div>
+      <h2 class="sec-title">实施路线</h2>
+      <p class="sec-sub">依能力依赖与系统优先级划分四个阶段：先底座、再主链路、后运营与内部支撑。</p>
+    </div>
+    <div class="road reveal">
+      <span class="road-line"></span>
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>底座先行 <span>能力主线建设</span></h3><span class="phase-chip">依赖关系 · 前置</span></div>
+          <p class="phase-desc">统一客户意向分层（强 / 中 / 弱三层口径）与打标版本标记；搭建统一话术资产库、合规语义识别能力、数据底座与每日质量巡检机制，为各系统提供可复用接口。</p>
+          <div class="phase-items"><span class="phase-item">意向分层口径</span><span class="phase-item">话术资产库</span><span class="phase-item">合规语义识别</span><span class="phase-item">数据底座 + 巡检</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>核心链路 <span>获客 → 直播 → 销售</span></h3><span class="phase-chip">优先级 · 最高</span></div>
+          <p class="phase-desc">先上获客进线异常监测与两级拆解；直播侧落地评论合规拦截、实时助理、意向定向承接、智能复盘与地区打通；销售侧落地意向打分、成交预测、退费预警、话术质检与 ROI 归因看板。</p>
+          <div class="phase-items"><span class="phase-item">获客 · 进线监控预警</span><span class="phase-item">直播 · 合规/助理/复盘</span><span class="phase-item">销售 · 意向/预测/质检</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>运营提效 <span>群发助手</span></h3><span class="phase-chip">优先级 · 中</span></div>
+          <p class="phase-desc">在意向分层与话术资产就绪后，上线素材/话术效果分析、智能发送时段推荐、客户互动分层、内容合规预检与 AI 话术生成，复用四条主线、仅保留选材与选时两类独有场景。</p>
+          <div class="phase-items"><span class="phase-item">素材/话术效果分析</span><span class="phase-item">发送时段推荐</span><span class="phase-item">互动分层 + 内容预检</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">4</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>内部支撑 <span>人事系统 · 后置</span></h3><span class="phase-chip">优先级 · 后置</span></div>
+          <p class="phase-desc">不进入客户转化主链路。以岗位要求结构化、合同电子化归档、数据完备度确认为前提，依次落地简历解析、员工问答、合同审查、考勤薪酬异常识别与人事数据看板；知识库能力成熟后迁移复用至销售产品知识场景。</p>
+          <div class="phase-items"><span class="phase-item">简历解析与匹配</span><span class="phase-item">员工问答知识库</span><span class="phase-item">合同审查 + 看板</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARD -->
+<section id="guard">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span class="dot"></span>04 / GUARDRAILS</div>
+      <h2 class="sec-title">保障机制与合规边界</h2>
+      <p class="sec-sub">贯穿所有系统的五条硬约束，确保 AI 能力可控、可审计、不越界。</p>
+    </div>
+    <div class="guard-grid">
+      <div class="guard reveal">
+        <div class="g-ico" style="--cr:37,99,235"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h4>硬规则兜底</h4><p>敏感词库、关键词表<b>不取消</b>。命中词库直接拦截，高风险场景硬规则优先；AI 语义识别在上层补充新表述，不全量交给 AI。</p></div>
+      </div>
+      <div class="guard reveal">
+        <div class="g-ico" style="--cr:214,161,60"><svg viewBox="0 0 24 24" fill="none" stroke="#D6A13C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div><h4>灰度与校准</h4><p>预警规则上线后先<b>试运行 3 天，只记日志不发告警</b>，确认误报可控再开推送；阈值运行一周后按实际报警频率校准；AI 输出统一标注「AI 推测，需人工确认」。</p></div>
+      </div>
+      <div class="guard reveal">
+        <div class="g-ico" style="--cr:124,58,237"><svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg></div>
+        <div><h4>数据口径治理</h4><p>导出数据标记<b>打标口径版本</b>（高意向阈值、开口率口径），周报备注口径变更；ROI 归因、地区维度均按底座统一口径汇总。</p></div>
+      </div>
+      <div class="guard reveal">
+        <div class="g-ico" style="--cr:209,60,60"><svg viewBox="0 0 24 24" fill="none" stroke="#D13C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+        <div><h4>数据合规边界</h4><p>地区按观众 IP 归属地采集，受代理 / VPN 影响存在失真，<b>仅作辅助维度</b>、不作预算唯一依据；采集与使用限于业务授权范围。</p></div>
+      </div>
+      <div class="guard reveal" style="grid-column:1/-1">
+        <div class="g-ico" style="--cr:18,128,92"><svg viewBox="0 0 24 24" fill="none" stroke="#12805C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><h4>决策权归属</h4><p>调预算、换素材由<b>投放负责人</b>决定；话术采纳由运营/主讲决定；客户分配与跟进由<b>销售主管</b>确认；群发发送前人工确认；地区预算调整由<b>投流负责人</b>决定；HR 确认后进入面试与处理。AI 全程只提供排序、假设、预警与建议，不自动执行。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="src">内容依据《各系统 AI 赋能方案》整理，覆盖 5 大系统 / 29 个赋能点 / 4 条能力主线。</div>
+    <div class="v">QIANKUN SECURITIES · AI PROGRAM</div>
+  </div>
+</footer>
+
+<script>
+const SYS = {"systems": [{"name": "1. 获客系统（进线监控预警）", "note": "", "pains": [{"num": 1, "status": "各渠道进线量的日常波动靠人工复盘，异常往往事后才发现，错过当天调预算、换素材、排查落地页的窗口。", "ai": "进线异常监测 + AI 归因建议", "path": "在数据出口加轻量脚本，每日 10:00、14:00、17:00 将今天截至当前时刻的累计进线量，与近 3 天同一时刻的累计均值对比，偏差超过 ±30% 标记为异常。AI 对每条异常补充一句归因假设和一个排查动作，随结构化简报经企微群机器人推送，输出标注\"AI 推测，需人工确认\"。是否调预算、换素材由投放负责人决定，AI 不自动执行。预警规则上线后先试运行 3 天，只记日志不发告警，确认误报可控再开推送；阈值运行一周后按实际报警频率校准。", "title": "进线异常监测 + AI 归因建议", "lines": ["L4"]}, {"num": 2, "status": "高意向进线异常时无法定位问题环节，不清楚是进线量下降、开口意愿下降，还是开口后转化下降，排查没有方向。", "ai": "两级拆解 + AI 假设生成", "path": "对高意向进线异常按两级拆解：先判断 24H 开口率是否偏离常态，再判断开口后关键信息（预算区间、启动时间、决策人身份）命中率是否偏离。两级结果组合区分\"量的问题／开口意愿问题／开口后转化问题\"。AI 基于偏差数据生成假设和排查建议，运营据此核对，确认后的真实问题回写为样本，用于修正后续归因。", "title": "两级拆解 + AI 假设生成", "lines": ["L1", "L4"]}, {"num": 3, "status": "慢性质量下滑规则脚本看不出，例如进线量正常但高意向占比连续多日缓降。", "ai": "周度渠道健康度 AI 复盘", "path": "每周五汇总已满 72 小时数据成熟期的进线，对比各渠道 72H 首次、二次、三次开口率。AI 区分即时意图弱、延迟唤醒弱、持续互动弱三类，并标记连续 3 天以上同方向偏差的慢性异常，输出渠道健康度小结推送同一企微群。72H 系列指标仅用于周报，不参与当日报警。", "title": "周度渠道健康度 AI 复盘", "lines": ["L1"]}, {"num": 4, "status": "打标口径一旦调整，AI 会把口径变化误读为渠道质量变化，导致归因失真。", "ai": "口径版本标记 + 数据质量巡检", "path": "在导出数据中标记打标口径版本（高意向阈值、开口率口径），周报中备注口径变更；同时按数据底座要求，每日抽样比对上游与本地关键字段，发现静默不一致自动告警。", "title": "口径版本标记 + 数据质量巡检", "lines": ["L4"]}], "global": "本系统的\"高意向进线\"判定是客户意向分层的入口，口径须与直播意向打分、销售会话意向分层统一为强/中/弱三层，并把初筛结果随企微 ID 传给群发助手和销售系统，作为触达与跟进优先级的共同依据。", "compliance": ""}, {"name": "2. 直播系统", "note": "", "pains": [{"num": 1, "status": "评论区已接敏感词库，非词库内的违规用语需运营逐条手动点击阻止，互动量大时漏拦风险高。", "ai": "合规智能助手（复用主线三语义识别能力）", "path": "命中敏感词库的用语直接拦截；其余用语由 AI 做语义相似度判别，判定违规的直接拦截，并记录直播间、用户账号、违规原话、AI 判断依据。记录用于按周复盘识别正确率与精确率，持续修正模型。敏感词库作为确定性兜底保留，不全量交给 AI。", "title": "合规智能助手", "lines": ["L3"]}, {"num": 2, "status": "实时互动中，运营难以快速总结评论区的核心诉求和问题，主讲与主持人对用户状态感知滞后。", "ai": "AI 直播助理（实时摘要 + 答疑建议）", "path": "AI 综合实时进出场人数、评论互动、用户提问、商品点击与下单情况，按分钟级输出互动摘要、高频问题与应答话术，推送给运营和主讲。建议只作提示，是否采用由人决定；采纳后的话术回流话术资产库。", "title": "AI 直播助理", "lines": ["L2"]}, {"num": 3, "status": "商品推广依赖运营主观经验和互动判断手动触发，全场一个节奏，效率和转化受局限。", "ai": "用户意向识别 + 定向承接（复用主线一客户意向分层）", "path": "第一步，AI 根据评论内容与互动频次识别意向——主动询问价格、报名、服务周期、退款政策判为强意向，查看商品未下单判为中意向，仅一般性互动判为弱意向。第二步，按意向分层推送不同话术和商品卡：犹豫型推限时权益，低意向推满意度问卷保持互动。分层结果按统一口径回流销售系统，直播结束后将强意向观众推入对应销售的优先承接队列。", "title": "用户意向识别 + 定向承接", "lines": ["L1", "L4"]}, {"num": 4, "status": "每场直播的用户、互动、商品销量与转化数据分散，缺少完整分析闭环，无法支持复盘优化。", "ai": "AI 智能复盘", "path": "AI 综合直播话术、运营互动与分时段商品点击率、成交率，输出用户偏好的内容话术、互动方式和商品组合，生成分析报告供运营调整下一场排品与节奏。复盘数据按数据底座统一口径与投放消耗、成交数据关联。", "title": "AI 智能复盘", "lines": ["L4"]}, {"num": 5, "status": "问卷开放题较多，人工难以完成归类并挖掘用户真实诉求。", "ai": "AI 智能问卷分析", "path": "提交记录页增加 AI 分析，对开放题自动归类、做正负向情绪识别、提炼高频反馈，生成分析报告，结果并入直播复盘。", "title": "AI 智能问卷分析", "lines": []}, {"num": 6, "status": "微吼、小鹅通直播未保存用户地区，直播观看、成交订单与销售会话无法按地区关联，投流预算分配和销售沟通策略缺少地区依据。", "ai": "地区维度打通 + 地区策略生成", "path": "第一步，直播侧新增地区字段，按观众 IP 归属地采集观看地区，与企微 ID 绑定。第二步，按地区汇总观看占比、成交占比、观看成交率、ROI、客单价，生成地区投流看板与 AI 建议列表（加投高转化高 ROI 地区、优化高流量低转化地区、减投低转化高成本地区），是否调整预算由投流负责人决定。第三步，AI 从历史成交会话中提取不同地区用户的关注点、异议和成交触发点，生成地区话术库，接入销售企微侧边栏，自动识别客户地区后推荐话术，支持一键复制与效果反馈。", "title": "地区维度打通 + 地区策略生成", "lines": ["L2", "L4"]}], "global": "直播是客户意向分层的放大环节，其意向分层口径须与获客、销售一致；地区话术库并入主线二统一话术资产，评论拦截与主线三合规风控共用能力，避免单独建库。", "compliance": "IP 归属地受代理、VPN 影响存在失真，仅作为辅助分析维度，不作为预算分配的唯一依据；地区信息的采集与使用限于业务授权范围。"}, {"name": "3. 销售系统", "note": "", "pains": [{"num": 1, "status": "成交会话文本是现成的高价值数据，但只用于事后存档；学员承接按跟进时间顺序排，高意向客户可能被延后跟进。", "ai": "会话意向打分 + 流失原因归类（复用主线一客户意向分层）", "path": "AI 对成交会话判定意向强度（强/中/弱），并归类未成交原因（嫌贵、不信任、担心行情、无人跟进）。学员承接页增加 AI 意向分层列，销售按分数从高到低跟进。对首通未接通的沉默客户，AI 结合会话与观看行为判断是否值得二次触达，输出判断依据，由销售决定动作。", "title": "会话意向打分 + 流失原因归类", "lines": ["L1"]}, {"num": 2, "status": "直播观看行为与成交预测脱节，高观看、高互动观众未被自动识别并承接，销售响应滞后。", "ai": "直播观看行为 × 成交概率预测", "path": "AI 按观看场次、时长、主讲人、互动行为为每个观众计算成交概率分，直播结束后将高分观众按主讲人归属推给对应销售，并附观看行为摘要作为切入点建议。预测结果只作排序参考，分配与跟进由销售主管确认。", "title": "直播观看行为 × 成交概率预测", "lines": []}, {"num": 3, "status": "意向与风险识别依赖人工维护关键词表，新说法不断出现，维护成本高、漏报多。", "ai": "AI 语义识别 + 关键词硬规则（复用主线三合规风控能力）", "path": "底层保留关键词表作确定性兜底；AI 在上层做语义识别，把意图类（价格、报名、收益询问）与风险类（亏损、欺骗、退钱、投诉）自动归类，新表述由模型识别，不再逐条枚举。关键词表不取消，高风险场景以硬规则优先。", "title": "AI 语义识别 + 关键词硬规则", "lines": ["L3"]}, {"num": 4, "status": "退费发现滞后，投诉级别字段出现\"已外诉／威胁外诉\"时问题已晚，错过挽单窗口。", "ai": "退费预警模型", "path": "AI 在会话中识别负面情绪与风险信号（对助教不满、不适应服务模式、承诺收益类话术），在客户提交退款前生成预警，推送销售或助教挽单。预警触发条件、响应动作和处理结果在退费看板留痕，用于回溯模型效果。", "title": "退费预警模型", "lines": []}, {"num": 5, "status": "话术合规靠人工抽检，承诺收益、夸大宣传的违规话术覆盖面有限，短期促成交、长期带来退款与三方维权。", "ai": "话术合规质检（复用主线三合规风控能力）", "path": "AI 全量扫描销售会话，识别承诺收益、夸大宣传等违规话术，命中即记录并推送质检；质检结果计入销售话术评分，优质会话回流话术资产库作为正面样本。", "title": "话术合规质检", "lines": ["L2", "L3"]}, {"num": 6, "status": "新人上手慢，沟通时缺实时话术、产品知识和相似成交案例支撑，能力依赖个人经验。", "ai": "会话侧边栏实时辅助", "path": "会话侧边栏实时推荐话术、产品知识、相似成交案例，内容来自统一话术资产库；按客户意向分层和异议类型匹配，支持一键复制，采纳与效果回写。", "title": "会话侧边栏实时辅助", "lines": ["L1", "L2"]}, {"num": 7, "status": "学员承接靠人工分配，未结合销售历史转化率与客户画像匹配度，分配结果波动大。", "ai": "智能分配建议", "path": "AI 按销售历史转化率 × 客户画像匹配度计算推荐分配，给出建议销售与理由；分配由销售主管确认后生效，AI 不自动分配。分配结果与后续成交回流，用于修正匹配权重。", "title": "智能分配建议", "lines": []}, {"num": 8, "status": "广告消耗、渠道进线、企微绑定、成交与退费数据分散，无法回答\"花了多少—进了多少—成了多少—退了多少\"。", "ai": "投放 ROI 全链路归因看板", "path": "按数据底座统一口径汇总各环节数据，形成从花费到退费的归因链路，按渠道、链接、地区、主讲人拆看。归因结果同时供获客系统调预算、销售系统调策略，地区维度复用直播系统采集口径。", "title": "投放 ROI 全链路归因看板", "lines": ["L4"]}, {"num": 9, "status": "订单、绩效、直播等数据跨系统流转，静默不一致靠人工对账发现，影响结算与决策。", "ai": "数据质量自动巡检", "path": "每日抽样比对上游与本地关键数据及状态，发现静默不一致自动告警；与获客系统的口径版本标记合并为数据底座统一巡检机制。", "title": "数据质量自动巡检", "lines": ["L4"]}], "global": "销售系统承接主线一的意向分层终点，是主线二话术资产的回流口和主线三合规风控的落地点；其 ROI 归因与获客系统共用同一套口径，退费预警与群发、直播的合规预检共用语义识别能力。", "compliance": ""}, {"name": "4. 群发助手", "note": "", "pains": [{"num": 1, "status": "群发素材与话术靠运营凭经验选，哪套话术、哪张图有效没有数据反馈。", "ai": "素材/话术效果分析 + 智能推荐", "path": "AI 结合素材使用统计与客户回复数据，计算各话术、图片的回复率，在选材时直接给出推荐及历史效果，运营确认后使用。", "title": "素材/话术效果分析 + 智能推荐", "lines": []}, {"num": 2, "status": "发送时段凭经验设定，集中发送既降低触达效果，也提高被限频的概率。", "ai": "智能发送时段推荐", "path": "AI 根据历史\"发送时间—客户是否回复\"数据，计算每个账号、每类客户的黄金触达时段，群发时给出建议时间并支持一键套用。", "title": "智能发送时段推荐", "lines": []}, {"num": 3, "status": "群发对象无分层，高意向与沉默客户收到相同内容，额度花在低回复客户上。", "ai": "客户互动分层（复用主线一客户意向分层）", "path": "AI 按最近互动、回复次数、加好友时长和标签计算互动分，支持\"只打高意向\"或\"专打沉默客户做激活\"两种策略。分层口径与销售意向分层一致，结果回写统一客户画像。", "title": "客户互动分层", "lines": ["L1", "L4"]}, {"num": 4, "status": "群发内容靠人工审核，敏感词、违规词、诱导性话术漏检会带来封号和客户资产损失。", "ai": "内容合规预检（复用主线三合规风控能力）", "path": "发送前 AI 对文本和图片文案做敏感词、违规词、诱导性话术检测，命中即拦截或提示修改，并留存检查记录。检测能力与其他系统共用，不单独建设。", "title": "内容合规预检", "lines": ["L3"]}, {"num": 5, "status": "个性化话术产出依赖优秀销售个人经验，新人难以复制；自动化关键词精确匹配只能命中固定说法。", "ai": "AI 话术生成 + 语义触发", "path": "AI 按客户标签和历史对话生成个性化开场与跟进话术，人工确认后发送；把关键词精确匹配升级为语义识别，\"贵了／考虑一下／怎么用\"分别触发不同话术或转人工。生成话术纳入统一话术资产库并回流效果数据。", "title": "AI 话术生成 + 语义触发", "lines": ["L2", "L3"]}], "global": "群发助手是意向分层的前端采集点和话术资产的使用端，其分层、合规、话术三项能力全部复用四条主线，本系统只保留选材、选时两类独有场景。", "compliance": ""}, {"name": "5. 人事系统", "note": "以下方向为内部支撑能力，统一标注\"内部支撑、后置\"，并以数据完备度确认为前提。", "pains": [{"num": 1, "status": "招聘简历初筛靠人工逐份阅读，耗时且受主观影响。", "ai": "AI 简历解析与匹配（内部支撑，后置）", "path": "前提为岗位要求已结构化。AI 对简历做结构化解析，按岗位要求提取技能、年限、经历，输出匹配度排序与推荐理由，HR 确认后进入面试。", "title": "AI 简历解析与匹配", "lines": []}, {"num": 2, "status": "员工制度、考勤、薪酬规则咨询重复量大，HR 答疑占用时间。", "ai": "AI 员工问答助手（内部支撑，后置）", "path": "基于员工手册、制度、考勤与薪酬规则构建知识库，员工用自然语言提问，AI 给出答案并附制度出处，无法回答时转 HR。", "title": "AI 员工问答助手", "lines": []}, {"num": 3, "status": "合同条款靠人工逐条审阅，试用期、竞业、续签、到期等条款易遗漏。", "ai": "AI 合同条款审查与风险提示（内部支撑，后置）", "path": "前提为合同已电子化归档。AI 抽取关键条款，识别异常条款并与预警中心联动，提示 HR 复核。", "title": "AI 合同条款审查与风险提示", "lines": []}, {"num": 4, "status": "考勤、加班、薪酬异常靠人工核对，发现滞后。", "ai": "AI 考勤与薪酬异常识别（内部支撑，后置）", "path": "AI 对考勤、加班、请假、薪酬数据做异常检测，如异常打卡、加班突增、薪资波动，自动生成待核查清单，HR 核实后处理。", "title": "AI 考勤与薪酬异常识别", "lines": []}, {"num": 5, "status": "管理者查询人事指标需向 HR 取数，门槛高、响应慢。", "ai": "AI 人事数据问答与决策看板（内部支撑，后置，与痛点2共用知识库与查询能力）", "path": "管理者用自然语言提问，AI 生成查询、图表与简要结论，数据口径由人事系统统一维护，避免问答与看板各建一套。", "title": "AI 人事数据问答与决策看板", "lines": ["L4"]}], "global": "人事系统不进入客户转化主链路，其 AI 建设排在前四类系统之后；与员工问答共用的知识库能力，成熟度达标后可迁移复用至销售产品知识场景。", "compliance": ""}]};
+
+const LINE_META = [
+  {key:'L1',name:'客户意向分层',color:'var(--blue-600)',soft:'#EFF5FF',rgb:'37,99,235',desc:'统一强 / 中 / 弱三层口径，作为获客、直播、销售、群发共同的意向判定入口与触达优先级依据。',sys:['获客','直播','销售','群发'],icon:'<path d="M3.8 5h16.4M6.6 12h10.8M9.4 19h4.2"/>'},
+  {key:'L2',name:'统一话术资产',color:'var(--purple-600)',soft:'#F4F0FF',rgb:'124,58,237',desc:'直播采纳话术、销售优质会话、地区话术库、群发个性化话术统一回流沉淀，一键复制并回流效果数据。',sys:['直播','销售','群发'],icon:'<path d="M4 6.3A2.5 2.5 0 016.5 3.8h11A2.5 2.5 0 0120 6.3v5.9a2.5 2.5 0 01-2.5 2.5H10.1l-3.9 3.4a.55.55 0 01-.92-.41v-3H6.5A2.5 2.5 0 014 12.2V6.3z"/>'},
+  {key:'L3',name:'合规风控语义识别',color:'var(--red-600)',soft:'#FDF1F0',rgb:'209,60,60',desc:'敏感词库硬兜底 + AI 语义判别，覆盖直播评论拦截、销售话术质检、群发内容预检，共用同一套能力。',sys:['直播','销售','群发'],icon:'<path d="M12 3.2l7 3v6.2c0 4.1-3 7-7 8.4-4-1.4-7-4.3-7-8.4V6.2l7-3z"/><path d="M9 11.9l2.1 2.1 4-4.2"/>'},
+  {key:'L4',name:'数据底座',color:'var(--cyan-600)',soft:'#E9F6F9',rgb:'14,143,168',desc:'统一口径汇总、打标版本标记、每日质量巡检与 ROI 全链路归因，为预警、看板与策略提供可信数据。',sys:['获客','直播','销售','群发','人事'],icon:'<path d="M12 3.2c3.9 0 7 1.4 7 3.1s-3.1 3.1-7 3.1-7-1.4-7-3.1 3.1-3.1 7-3.1z"/><path d="M5 6.3v11.4c0 1.7 3.1 3.1 7 3.1s7-1.4 7-3.1V6.3"/><path d="M5 12c0 1.7 3.1 3.1 7 3.1s7-1.4 7-3.1"/>'}
+];
+const LINE_NAME = {L1:'客户意向分层',L2:'话术资产',L3:'合规风控',L4:'数据底座'};
+// 每系统的副标题、目标、以及每个痛点的场景简称
+const SYS_META = {
+  1:{sub:'进线监控预警',goal:'从事后人工复盘，升级为异常及时发现、可解释归因和周度健康管理。',scenes:['实时预警','两级拆解','周度复盘','数据治理']},
+  2:{sub:'互动 · 转化 · 合规',goal:'从人工盯盘与经验判断，升级为实时合规拦截、智能互动与数据化复盘。',scenes:['评论合规','实时助理','意向承接','智能复盘','问卷分析','地区打通']},
+  3:{sub:'承接 · 跟进 · 归因',goal:'从事后存档与经验跟进，升级为意向分层、成交预测、实时辅助与全链路归因。',scenes:['意向打分','成交预测','语义识别','退费预警','话术质检','实时辅助','智能分配','ROI 归因','数据巡检']},
+  4:{sub:'选材 · 选时 · 触达',goal:'从凭经验选材发送，升级为数据化选材、智能选时、精准分层与合规预检。',scenes:['素材优选','智能选时','客户分层','合规预检','话术生成']},
+  5:{sub:'内部支撑 · 后置',goal:'以数据完备度确认为前提，建设人事事务的智能解析、问答、审查与异常识别能力。',scenes:['简历解析','员工问答','合同审查','异常识别','数据看板']}
+};
+const ICON = {
+  global:'<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  comp:'<svg viewBox="0 0 24 24" fill="none" stroke="#D13C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>'
+};
+
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function hi(s){
+  return esc(s)
+    .replace(/（([^）]{2,14})）/g,'（<b>$1</b>）')
+    .replace(/(AI[^，。；]{0,10}?)/g,'<b>$1</b>');
+}
+
+// render lines
+document.getElementById('linesGrid').innerHTML = LINE_META.map((m,i)=>`
+  <div class="line-card" style="--c:${m.color};--cs:${m.soft};--cr:${m.rgb}">
+    <span class="line-wm">${m.key}</span>
+    <div class="line-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg>
+    </div>
+    <div class="line-body">
+      <h3>${m.name}</h3>
+      <div class="line-desc">${m.desc}</div>
+      <div class="line-sys"><em>覆盖系统</em>${m.sys.map((s,i)=>`${i?'<i>·</i>':''}<span>${s}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+
+// render tabs
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=SYS.systems.map((s,i)=>{
+  const idx=parseInt(s.name);
+  const nm=s.name.replace(/^\d+\.\s*/,'').replace(/（[^）]*）/g,'');
+  return `<div class="tab ${i===0?'active':''}" data-i="${i}">
+    <span class="tnum num">${String(idx).padStart(2,'0')}</span><span>${esc(nm)}</span></div>`;
+}).join('');
+
+let currentSys=0;
+function painHTML(p,scene){
+  return `<div class="pain">
+    <div class="scene-badge"><span class="num">${String(p.num).padStart(2,'0')}</span> / ${esc(scene)}</div>
+    <div class="pain-tt">${esc(p.title)}</div>
+    <div class="pain-status">${esc(p.status)}</div>
+    <div class="path-row"><span class="lab">路径</span><p>${hi(p.path)}</p></div>
+  </div>`;
+}
+function renderSystem(i){
+  currentSys=i;
+  const s=SYS.systems[i];
+  const idx=parseInt(s.name);
+  const nm=s.name.replace(/^\d+\.\s*/,'').replace(/（[^）]*）/g,'');
+  const meta=SYS_META[idx];
+  const pains=s.pains.map((p,pi)=>painHTML(p,meta.scenes[pi]||('场景'+(pi+1)))).join('');
+  const foot=[];
+  if(s.note) foot.push(`<div class="note-box note-intro"><div>${esc(s.note)}</div></div>`);
+  if(s.compliance) foot.push(`<div class="note-box note-comp">${ICON.comp}<div><b>数据合规边界：</b>${esc(s.compliance)}</div></div>`);
+  if(s.global) foot.push(`<div class="note-box note-global">${ICON.global}<div><b>全局关联：</b>${esc(s.global)}</div></div>`);
+  document.getElementById('sysContent').innerHTML=`
+    <div class="sys-banner">
+      <div>
+        <h3>${esc(nm)} <span>· ${esc(meta.sub)}</span></h3>
+        <div class="sys-goal"><b>目标：</b>${esc(meta.goal)}</div>
+      </div>
+      <div class="sys-count"><span class="num">${s.pains.length}</span> 个重点场景</div>
+    </div>
+    <div class="grid-wrap"><div class="pain-list" id="painList">${pains}</div></div>
+    ${foot.length?`<div class="sys-foot">${foot.join('')}</div>`:''}`;
+}
+
+tabsEl.addEventListener('click',e=>{
+  const t=e.target.closest('.tab'); if(!t)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  renderSystem(+t.dataset.i);
+});
+
+renderSystem(0);
+
+// roadmap timeline: align vertical line with first/last dot centers
+function fitRoadLine(){
+  const road=document.querySelector('.road'); if(!road)return;
+  const line=road.querySelector('.road-line'); if(!line)return;
+  const dots=[...road.querySelectorAll('.phase-dot')]; if(dots.length<2)return;
+  const cy=d=>d.closest('.phase').offsetTop+d.offsetTop+d.offsetHeight/2;
+  const top=cy(dots[0]), bot=cy(dots[dots.length-1]);
+  line.style.top=top+'px';
+  line.style.height=Math.max(bot-top,0)+'px';
+}
+fitRoadLine();
+let rzT; window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(fitRoadLine,120)});
+window.addEventListener('load',fitRoadLine);
+
+// nav scroll highlight
+const secs=[...document.querySelectorAll('section[id],header[id]')];
+const navAs=[...document.querySelectorAll('.nav-links a')];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+// reveal (with fallback: never leave content hidden)
+const revObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');revObs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on')),1800);
+
+// nav highlight fallback near top
+window.addEventListener('scroll',()=>{
+  if(window.scrollY<80){navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#overview'));}
+},{passive:true});
+</script>
+</body>
+</html>
